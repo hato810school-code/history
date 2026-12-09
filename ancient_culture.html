@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古代文化の変遷（飛鳥→天平→国風）まとめ＆クイズ</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; line-height: 1.8; padding: 20px; background-color: #f7f9fc; color: #2d3748; }
+        .container { max-width: 850px; margin: auto; background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { color: #1a365d; border-bottom: 3px solid #3182ce; padding-bottom: 12px; text-align: center; font-size: 1.8em; }
+        h2 { color: #2c5282; margin-top: 35px; border-left: 6px solid #3182ce; padding-left: 15px; background: #ebf8ff; padding-top: 8px; padding-bottom: 8px; border-radius: 0 8px 8px 0; font-size: 1.3em; }
+        p { margin-bottom: 16px; }
+        .blank {
+            display: inline-block;
+            min-width: 90px;
+            padding: 2px 10px;
+            margin: 0 4px;
+            border-bottom: 2px solid #3182ce;
+            background-color: #e2e8f0;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            color: transparent; /* 初期状態は非表示 */
+            transition: all 0.2s ease;
+            border-radius: 4px;
+        }
+        .blank:hover { background-color: #cbd5e0; }
+        .blank.reveal {
+            color: #e53e3e; /* タップ後の正解表示カラー */
+            background-color: transparent;
+            border-bottom: 2px solid transparent;
+        }
+        .hint { font-size: 0.9em; color: #4a5568; text-align: center; margin-bottom: 30px; }
+        .section-box { margin-bottom: 25px; padding: 20px; border: 1px solid #e2e8f0; border-radius: 10px; background-color: #ffffff; }
+        ul { padding-left: 20px; margin-bottom: 15px; }
+        li { margin-bottom: 10px; list-style-type: square; }
+        .important { font-weight: bold; color: #1a365d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>古代文化の変遷 チェックテスト</h1>
+    <p class="hint">※グレーの空欄をタップすると解答が表示されます。</p>
+
+    <h2>1. 飛鳥文化（7世紀はじめ頃）</h2>
+    <div class="section-box">
+        <p><span class="important">特徴：</span>聖徳太子（厩戸皇子）の時代を中心に栄えた、日本初の本格的な<span class="blank" onclick="reveal(this)">仏教</span>文化です。</p>
+        <p><span class="important">大陸との関わり：</span>聖徳太子は607年に<span class="blank" onclick="reveal(this)">小野妹子</span>らを<span class="blank" onclick="reveal(this)">遣隋使</span>として中国（隋）へ派遣し、対等な立場で外交を行いながら先進の制度や文化を直接取り入れました。</p>
+        <p><span class="important">主な文化財：</span></p>
+        <ul>
+            <li>・<span class="blank" onclick="reveal(this)">法隆寺</span>：聖徳太子ゆかりの寺院で、現存する<span class="blank" onclick="reveal(this)">世界最古の木造建築</span>として知られます。</li>
+            <li>・釈迦三尊像や百済観音像などには、中国や朝鮮半島だけでなくシルクロードを通じた<span class="blank" onclick="reveal(this)">西方</span>（ギリシャやペルシアなど）の影響も見られます。</li>
+        </ul>
+    </div>
+
+    <h2>2. 天平文化（8世紀・奈良時代）</h2>
+    <div class="section-box">
+        <p><span class="important">特徴：</span><span class="blank" onclick="reveal(this)">遣唐使</span>を通じて唐の先進文化が取り入れられた、国際色豊かでスケールの大きな文化です。</p>
+        <p><span class="important">鎮護国家思想：</span>社会不安に対し、仏教の力で国を守ろうとする<span class="blank" onclick="reveal(this)">鎮護国家思想</span>のもと、聖武天皇は全国に<span class="blank" onclick="reveal(this)">国分寺</span>・国分尼寺を建て、平城京には総国分寺として<span class="blank" onclick="reveal(this)">東大寺</span>を建てて<span class="blank" onclick="reveal(this)">大仏</span>（盧舎那仏）を造立しました。</p>
+        <p><span class="important">活躍した僧：</span></p>
+        <ul>
+            <li>・<span class="blank" onclick="reveal(this)">行基</span>：民衆への布教や社会事業を行い、大仏造立にも協力した僧。</li>
+            <li>・<span class="blank" onclick="reveal(this)">鑑真</span>：唐から苦難を乗り越えて来日し、正しい戒律を伝えた僧。</li>
+        </ul>
+        <p><span class="important">建築・文芸：</span></p>
+        <ul>
+            <li>・<span class="blank" onclick="reveal(this)">正倉院</span>：聖武天皇ゆかりの品や遣唐使の持ち帰った文物が収められており、三角形の木材を組んだ<span class="blank" onclick="reveal(this)">校倉造</span>の建築様式が用いられています。</li>
+            <li>・歴史書：神話をまとめた『<span class="blank" onclick="reveal(this)">古事記</span>』や『日本書紀』、地方の産物や伝承を記した『<span class="blank" onclick="reveal(this)">風土記</span>』が編纂されました。</li>
+            <li>・歌集：最古の和歌集『<span class="blank" onclick="reveal(this)">万葉集</span>』が作られ、山上憶良の「<span class="blank" onclick="reveal(this)">貧窮問答歌</span>」など庶民の苦しい生活を詠んだ歌も収められています。</li>
+        </ul>
+    </div>
+
+    <h2>3. 平安初期の仏教と国風文化（10〜11世紀）</h2>
+    <div class="section-box">
+        <p><span class="important">平安初期の仏教：</span>9世紀初め、唐から帰国した<span class="blank" onclick="reveal(this)">最澄</span>が比叡山延暦寺を開いて天台宗を伝え、<span class="blank" onclick="reveal(this)">空海</span>が高野山金剛峯寺を開いて真言宗を伝え、山奥での厳しい修行を重んじる<span class="blank" onclick="reveal(this)">密教</span>が広まりました。</p>
+        <p><span class="important">国風文化への変化：</span>894年に<span class="blank" onclick="reveal(this)">菅原道真</span>の提案で<span class="blank" onclick="reveal(this)">遣唐使</span>が停止され、907年に唐が滅亡すると、日本の風土や好みに合わせた独自の<span class="blank" onclick="reveal(this)">国風文化</span>が発達しました。</p>
+        <p><span class="important">仮名文字と文学：</span>漢字を崩して作られた<span class="blank" onclick="reveal(this)">仮名文字</span>の発達により、女性文学が花開きました。</p>
+        <ul>
+            <li>・『<span class="blank" onclick="reveal(this)">古今和歌集</span>』：紀貫之らが編纂した初の勅撰和歌集。紀貫之は女性になりすまして『土佐日記』も著しました。</li>
+            <li>・『<span class="blank" onclick="reveal(this)">源氏物語</span>』：<span class="blank" onclick="reveal(this)">紫式部</span>による貴族社会を描いた長編物語。</li>
+            <li>・『<span class="blank" onclick="reveal(this)">枕草子</span>』：<span class="blank" onclick="reveal(this)">清少納言</span>による宮中生活や自然を描いた随筆。</li>
+        </ul>
+        <p><span class="important">建築・美術・宗教：</span></p>
+        <ul>
+            <li>・貴族の住宅様式である<span class="blank" onclick="reveal(this)">寝殿造</span>や、日本の四季・風物を描く<span class="blank" onclick="reveal(this)">大和絵</span>が登場しました。</li>
+            <li>・末法思想や社会不安を背景に、念仏を唱えて<span class="blank" onclick="reveal(this)">阿弥陀如来</span>にすがり<span class="blank" onclick="reveal(this)">極楽浄土</span>へ往生することを願う<span class="blank" onclick="reveal(this)">浄土信仰</span>が広まり、藤原頼通によって宇治に<span class="blank" onclick="reveal(this)">平等院鳳凰堂</span>が建てられました。</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function reveal(element) {
+        element.classList.toggle('reveal');
+    }
+</script>
+
+</body>
+</html>
