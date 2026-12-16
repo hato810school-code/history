@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>中学歴史 復習問題集 — 人類の出現から室町時代まで</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & surface tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --surface-white: #faf8f4;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared semantic, focus, type scale, spacing & motion tokens */
+      --positive: #36593a;
+      --positive-bg: #e4ebe3;
+      --warning: #7a5718;
+      --warning-bg: #efe7d6;
+      --error-bg: #f2e2df;
+      --focus: #1c1b18;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Seal */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+    .masthead-text {
+      max-width: 65ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .seal-stamp {
+      flex-shrink: 0;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* KPI / Washi Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .washi-card .card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .washi-card .card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .washi-card .card-note {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* Era Progress Strip */
+    .era-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .era-tile {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .era-tile:hover {
+      background: var(--surface-container);
+    }
+    .era-tile.active {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      border-left: 3px solid var(--outline);
+    }
+    .era-tile-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .era-tile-name {
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .era-bar-track {
+      height: 4px;
+      width: 100%;
+      background: var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .era-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .era-tile-stat {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      background: var(--surface-container);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .kiln-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      cursor: pointer;
+    }
+    .check-label {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .check-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+    .btn-primary:disabled,
+    .btn-secondary:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Inline status feedback */
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: none;
+    }
+    .status-banner.visible {
+      display: block;
+    }
+
+    /* Workspace Container */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Mode 1: MCQ */
+    .q-navigator {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .q-dot {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-xs);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-dot:hover { background: var(--surface-container-high); }
+    .q-dot.current {
+      border-color: var(--outline);
+      box-shadow: inset 0 0 0 1px var(--outline);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .q-dot.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .q-dot.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .question-sheet {
+      background: var(--surface-white);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+    }
+    .q-counter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .choice-btn {
+      min-height: 54px;
+      padding: var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+    }
+    .choice-index {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border: var(--rule-linen);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+    }
+    .choice-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 0 var(--positive);
+    }
+    .choice-btn.is-correct .choice-index {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 0 var(--error);
+    }
+    .choice-btn.is-wrong .choice-index {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .explanation-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeUp var(--dur-short) var(--ease-out);
+    }
+    .explanation-box.is-wrong-box {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .verdict-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+    }
+    .verdict-badge {
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .verdict-badge.ok {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .verdict-badge.ng {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .explanation-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .point-note {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .q-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    /* Mode 2: Cloze / Fill-in-the-blank Sheet */
+    .cloze-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .cloze-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .cloze-card {
+      background: var(--surface-white);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .cloze-card.mastered {
+      border-left-color: var(--positive);
+      background: var(--surface-container-low);
+    }
+    .cloze-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .cloze-sentence {
+      font-size: 1rem;
+      line-height: 1.9;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .blank-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      min-width: 112px;
+      padding: 2px var(--space-sm);
+      margin: 0 2px;
+      border: 1px dashed var(--tertiary);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .blank-btn:hover {
+      background: var(--surface-container);
+    }
+    .blank-btn.revealed {
+      border-style: solid;
+      border-color: var(--secondary);
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      min-width: auto;
+    }
+    .cloze-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .cloze-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .mastery-toggle-group {
+      display: flex;
+      gap: var(--space-sm);
+    }
+    .rate-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .rate-btn:hover { background: var(--surface-container-high); }
+    .rate-btn.active-ok {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .rate-btn.active-retry {
+      background: var(--warning);
+      color: var(--on-primary);
+      border-color: var(--warning);
+    }
+
+    /* Mode 3: Chronology & Comparison Drills */
+    .drill-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    .drill-card {
+      background: var(--surface-white);
+      border: var(--rule-linen);
+      border-left: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .drill-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .drill-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .order-item.checked-ok {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .order-item.checked-ng {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .order-item-main {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .order-rank {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      width: 26px;
+      height: 26px;
+      background: var(--surface-white);
+      border: var(--rule-linen);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .order-controls {
+      display: flex;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+    .move-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: var(--rule-linen);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+    }
+    .move-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Classification drill */
+    .classify-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .classify-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .classify-row.checked-ok {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .classify-row.checked-ng {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .classify-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .cat-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .cat-btn.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .era-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .era-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .choices-grid { grid-template-columns: 1fr; }
+      .masthead { flex-direction: row; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div class="masthead-text">
+        <p class="kicker">中学歴史 定期テスト・入試対策 演習帳</p>
+        <h1 class="display-title">中学歴史 復習問題集</h1>
+        <p class="subhead-moss">人類の出現と古代文明から、縄文・弥生・古墳・飛鳥・奈良・平安・鎌倉・室町まで</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">歴史演習</div>
+    </header>
+
+    <!-- Top-line Progress & Era Mastery -->
+    <section aria-label="学習進捗サマリー">
+      <div class="section-head">
+        <h2 class="section-title">現在の学習記録</h2>
+        <p class="section-note" id="summary-subtitle">解答やチェックの記録は自動的に保存されます</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="washi-card">
+          <span class="card-label">総合進捗</span>
+          <span class="card-value" id="kpi-total-rate">0%</span>
+          <span class="card-note" id="kpi-total-detail">0 / 66 項目完了</span>
+        </div>
+        <div class="washi-card">
+          <span class="card-label">4択演習 正答率</span>
+          <span class="card-value" id="kpi-mcq-rate">—</span>
+          <span class="card-note" id="kpi-mcq-detail">0 / 24 問解答済み</span>
+        </div>
+        <div class="washi-card">
+          <span class="card-label">穴埋め定着</span>
+          <span class="card-value" id="kpi-cloze-count">0 / 36</span>
+          <span class="card-note" id="kpi-cloze-retry">要復習 0 件</span>
+        </div>
+        <div class="washi-card">
+          <span class="card-label">並び替え・比較</span>
+          <span class="card-value" id="kpi-drill-count">0 / 6</span>
+          <span class="card-note">因果関係と時代区分</span>
+        </div>
+      </div>
+
+      <div class="era-strip" id="era-strip" role="group" aria-label="時代別の達成率と絞り込み"></div>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="controls-panel" aria-label="出題設定とモード切替">
+      <div class="mode-row" role="tablist" aria-label="演習モード">
+        <button type="button" class="mode-btn active" id="tab-mcq" onclick="switchMode('mcq')" role="tab" aria-selected="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          1. テスト形式 4択問題
+        </button>
+        <button type="button" class="mode-btn" id="tab-cloze" onclick="switchMode('cloze')" role="tab" aria-selected="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 12h10"/></svg>
+          2. 重要語句 穴埋めシート
+        </button>
+        <button type="button" class="mode-btn" id="tab-drill" onclick="switchMode('drill')" role="tab" aria-selected="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>
+          3. 並び替え・時代比較
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <div class="control-group">
+          <div class="field-block">
+            <label class="field-label" for="era-select">出題範囲（時代）</label>
+            <select class="kiln-select" id="era-select" onchange="setEraFilter(this.value)">
+              <option value="all">すべての時代（全範囲）</option>
+              <option value="era1">① 人類の出現・古代文明</option>
+              <option value="era2">② 縄文時代・弥生時代</option>
+              <option value="era3">③ 古墳時代・飛鳥時代</option>
+              <option value="era4">④ 奈良・平安時代と古代文化</option>
+              <option value="era5">⑤ 鎌倉時代と武士の政権</option>
+              <option value="era6">⑥ 室町時代と民衆・文化</option>
+            </select>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="weak-only-check" onchange="toggleWeakOnly(this.checked)">
+            未解答・要復習のみ表示
+          </label>
+        </div>
+
+        <div class="action-group">
+          <button type="button" class="btn-secondary" id="btn-export" onclick="exportProgress()">記録をCSV出力</button>
+          <button type="button" class="btn-secondary" id="btn-reset" onclick="handleReset(this)">記録をリセット</button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="status-banner" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <main class="workspace" id="workspace"></main>
+
+    <footer class="page-footer">
+      <span>出典：中学歴史ノートブック（人類の出現と古代文明／縄文・弥生／古墳・飛鳥／奈良・平安／中世の日本史）</span>
+      <span>空白タップで解答表示・選択問題は即座に要点解説を表示</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const ERAS = [
+      { id: `era1`, num: `①`, name: `人類・古代文明`, full: `人類の出現と古代文明` },
+      { id: `era2`, num: `②`, name: `縄文・弥生`, full: `縄文時代・弥生時代` },
+      { id: `era3`, num: `③`, name: `古墳・飛鳥`, full: `古墳時代・飛鳥時代` },
+      { id: `era4`, num: `④`, name: `奈良・平安`, full: `奈良・平安時代と古代文化` },
+      { id: `era5`, num: `⑤`, name: `鎌倉時代`, full: `鎌倉時代と武士の政権` },
+      { id: `era6`, num: `⑥`, name: `室町時代`, full: `室町時代と民衆・文化` }
+    ];
+
+    const MCQ_DATA = [
+      // Era 1
+      {
+        id: `m1`,
+        era: `era1`,
+        topic: `人類の進化`,
+        question: `人類の進化の過程で、「火や言葉を使い始め、氷河期の寒さをしのいだ」段階の人類と、その直接のきっかけとなった最初の段階の人類の組み合わせとして正しいものはどれですか。`,
+        choices: [
+          `火・言葉：原人 ／ 最初の直立二足歩行：猿人`,
+          `火・言葉：新人 ／ 最初の直立二足歩行：原人`,
+          `火・言葉：猿人 ／ 最初の直立二足歩行：新人`,
+          `火・言葉：原人 ／ 最初の直立二足歩行：旧人`
+        ],
+        answer: 0,
+        explanation: `約700万年前にアフリカに現れた「猿人」が直立二足歩行を始めて両手が自由になり、最も古い打製石器を使いました。その後、約240万年前に現れた「原人」（北京原人など）が火や言葉を使用するようになりました。`,
+        point: `進化順は「猿人（二足歩行）→ 原人（火・言葉）→（旧人）→ 新人（洞窟壁画・現代人の祖先）」です。`
+      },
+      {
+        id: `m2`,
+        era: `era1`,
+        topic: `世界の四大文明`,
+        question: `世界の四大文明のうち、「チグリス川・ユーフラテス川の流域で栄え、粘土板に楔形文字を刻み、ハンムラビ法典を制定した文明」はどれですか。`,
+        choices: [
+          `エジプト文明`,
+          `メソポタミア文明`,
+          `インダス文明`,
+          `中国文明`
+        ],
+        answer: 1,
+        explanation: `メソポタミア文明では葦のペンで粘土板に書く楔形文字や、月の動きに基づく太陰暦・七曜制が発達しました。ハンムラビ法典は「目には目を、歯には歯を」で知られ、身分によって罰が異なる特徴があります。`,
+        point: `ナイル川＝ヒエログリフ・太陽暦、インダス川＝モヘンジョ・ダロ、黄河＝甲骨文字と区別しましょう。`
+      },
+      {
+        id: `m3`,
+        era: `era1`,
+        topic: `中国の統一と文化`,
+        question: `初めて中国全土を統一した秦の始皇帝と、その後の漢の時代の出来事についての説明として正しいものはどれですか。`,
+        choices: [
+          `始皇帝はシルクロードを開き、インドから仏教を受け入れた。`,
+          `漢の時代に甲骨文字が生まれ、漢字の原型となった。`,
+          `始皇帝は貨幣や漢字・度量衡を統一し、北方に万里の長城を築いた。`,
+          `秦の時代に孔子が儒教を開き、諸子百家と呼ばれた。`
+        ],
+        answer: 2,
+        explanation: `秦の始皇帝（紀元前221年統一）は中央集権政治のため文字・貨幣・単位を統一し、北方遊牧民族を防ぐ万里の長城を整備しました。シルクロードや仏教伝来は「漢」、甲骨文字は「殷」、孔子の儒教は「春秋・戦国時代」です。`,
+        point: `殷（甲骨文字）→ 春秋・戦国（孔子）→ 秦（始皇帝・万里の長城）→ 漢（シルクロード・仏教・紙）の流れを押さえましょう。`
+      },
+      {
+        id: `m4`,
+        era: `era1`,
+        topic: `ギリシャ・ローマ文明`,
+        question: `古代ギリシャの都市国家アテネで行われた政治と、ローマ帝国に関する記述の組み合わせとして正しいものはどれですか。`,
+        choices: [
+          `アテネでは女性や奴隷も含めた全住民が直接民主政治に参加した。`,
+          `アレクサンドロス大王の遠征により、ギリシャと中国の文化が融合したヘレニズム文化が生まれた。`,
+          `ローマ帝国ではコロッセオや水道橋などの土木技術が発達し、4世紀末にキリスト教が国教となった。`,
+          `アテネのパルテノン神殿では剣闘士の戦いが行われた。`
+        ],
+        answer: 2,
+        explanation: `ローマ帝国ではコロッセオ（円形闘技場）や水道橋、ローマ軍道などの優れたインフラが整えられ、当初迫害されていたキリスト教も4世紀末に国教となりました。なお、アテネの直接民主政治は成人男性市民のみ参加でき、ヘレニズム文化はギリシャとオリエント文化の融合です。`,
+        point: `ギリシャ＝ポリス・直接民主政治・パルテノン神殿、ローマ＝コロッセオ・水道橋・ローマ法・キリスト教国教化。`
+      },
+      // Era 2
+      {
+        id: `m5`,
+        era: `era2`,
+        topic: `土器の比較`,
+        question: `縄文土器と弥生土器の特徴や生活との結びつきについて、正しく説明しているものはどれですか。`,
+        choices: [
+          `縄文土器は高温で焼かれたため薄手で硬く、赤褐色をしている。`,
+          `弥生土器は低温の野焼きで作られ、厚手でもろく、黒褐色である。`,
+          `縄文時代は狩猟・採集で得た食材の煮炊きのため深鉢が中心で、低温焼きのため厚手で黒褐色だった。`,
+          `弥生時代は保存の必要がなくなったため、装飾の激しい土器が作られた。`
+        ],
+        answer: 2,
+        explanation: `縄文土器は低温（約600〜800度）の野焼きで焼かれ、厚手でもろく黒褐色で縄目の文様が特徴です。弥生時代になると稲作が始まり、高温（約800〜1000度）の覆い焼きで薄くて硬い赤褐色の実用的な土器（保存用の壺・煮炊き用の甕）が作られました。`,
+        point: `「縄文＝低温・厚手・黒褐色・装飾的」「弥生＝高温・薄手・赤褐色・シンプルで実用的」と対比させましょう。`
+      },
+      {
+        id: `m6`,
+        era: `era2`,
+        topic: `弥生時代の社会変化`,
+        question: `弥生時代に稲作が広がったことで社会に起きた変化と、その対策として造られたものの説明として誤っているものはどれですか。`,
+        choices: [
+          `収穫した米を湿気や害虫から守るため、高床倉庫が建てられた。`,
+          `青銅器は丈夫で実用的だったため、主に農具や伐採用の斧として使われた。`,
+          `水や土地をめぐる争いに備え、周囲を堀で囲んだ環濠集落が作られた。`,
+          `米を蓄えられるようになると、人々の間に貧富の差や身分の差が生まれ始めた。`
+        ],
+        answer: 1,
+        explanation: `青銅器（銅剣・銅矛・銅鐸など）は美しいものの丈夫ではないため、主に祭りの宝物や儀式に用いられました。硬くて丈夫な「鉄器」が武器や工具・農具に用いられました。`,
+        point: `「青銅器＝祭り・宝物」「鉄器＝武器・工具・農具」の使い分けは定期テストの定番ひっかけ問題です。`
+      },
+      {
+        id: `m7`,
+        era: `era2`,
+        topic: `主な遺跡`,
+        question: `縄文時代と弥生時代の代表的な遺跡と、その所在地・特徴の組み合わせとして正しいものはどれですか。`,
+        choices: [
+          `三内丸山遺跡（青森県）：弥生時代の大規模な環濠集落跡`,
+          `大森貝塚（東京都）：モースによって発見された日本考古学発祥の地`,
+          `吉野ヶ里遺跡（静岡県）：水田跡と木製農具が発見された遺跡`,
+          `登呂遺跡（佐賀県）：縄文時代の大型掘立柱建物跡が見つかった遺跡`
+        ],
+        answer: 1,
+        explanation: `大森貝塚は東京都にあり、アメリカ人科学者モースによって発掘され日本考古学の発祥の地と呼ばれます。三内丸山遺跡は青森県（縄文・大規模集落）、吉野ヶ里遺跡は佐賀県（弥生・環濠集落）、登呂遺跡は静岡県（弥生後期・水田跡と高床倉庫）です。`,
+        point: `遺跡名・時代・都道府県・特徴を4点セット（三内丸山＝青森・縄文、大森＝東京・縄文、吉野ヶ里＝佐賀・弥生、登呂＝静岡・弥生）で覚えましょう。`
+      },
+      {
+        id: `m8`,
+        era: `era2`,
+        topic: `中国史書と邪馬台国`,
+        question: `中国の歴史書に記された日本（倭）の記述として、時代と内容が一致しているものはどれですか。`,
+        choices: [
+          `『後漢書』東夷伝：57年に奴国の使いが後漢から金印（「漢委奴国王」）を授けられた。`,
+          `『魏志倭人伝』：57年に卑弥呼が魏から金印を授けられた。`,
+          `『漢書』地理誌：3世紀に邪馬台国が30余りの国を従えていたと記されている。`,
+          `『宋書』倭国伝：卑弥呼が239年に「親魏倭王」の称号を贈られたと記されている。`
+        ],
+        answer: 0,
+        explanation: `57年の奴国と金印（「漢委奴国王」、福岡県志賀島で発見）は『後漢書』東夷伝の記述です。239年に邪馬台国の女王卑弥呼が魏へ使いを送り「親魏倭王」の称号を与えられたのは『魏志倭人伝』です。`,
+        point: `「57年・奴国・後漢・金印」と「239年・邪馬台国・卑弥呼・魏・親魏倭王」を混同しないように注意！`
+      },
+      // Era 3
+      {
+        id: `m9`,
+        era: `era3`,
+        topic: `古墳時代と大和政権`,
+        question: `埼玉県の稲荷山古墳と熊本県の江田船山古墳の両方から、「ワカタケル大王」の名が刻まれた鉄剣・鉄刀が出土したことからわかる歴史的事実として最も適切なものはどれですか。`,
+        choices: [
+          `5世紀ごろには全国で鉄器の生産が禁止されていたこと。`,
+          `近畿の大王を中心とする大和政権の支配や影響力が、九州から関東地方にまで広く及んでいたこと。`,
+          `古墳時代の豊作祈願の儀式には、土偶ではなく必ず鉄剣が使われたこと。`,
+          `大和政権の王は5世紀になって初めて朝鮮半島と交流を始めたこと。`
+        ],
+        answer: 1,
+        explanation: `関東（埼玉）と九州（熊本）という遠く離れた地域の古墳から同じ「ワカタケル大王（獲加多支鹵大王）」の名が刻まれた鉄剣・鉄刀が出土したことは、5世紀ごろに大和政権の勢力が広範囲に及んでいたことを示す重要な証拠です。`,
+        point: `前方後円墳の全国的な広がりとあわせて、「大和政権の支配拡大の証拠」として記述問題でも頻出です。`
+      },
+      {
+        id: `m10`,
+        era: `era3`,
+        topic: `渡来人と文化・技術`,
+        question: `古墳時代に朝鮮半島から日本へ移住した「渡来人」が伝えた技術や文化と、その説明の組み合わせとして誤っているものはどれですか。`,
+        choices: [
+          `須恵器：窯を使って高温で焼いた、硬くて灰色の上質な土器`,
+          `漢字：大和政権の記録や外交文書の作成に用いられた`,
+          `仏教：6世紀半ばに百済から公式に伝えられた`,
+          `土偶：古墳の周囲に並べられ、魔除けや儀式に使われた素焼きの人形`
+        ],
+        answer: 3,
+        explanation: `古墳の周囲や上部に置かれた素焼きの土製品は「埴輪（はにわ）」です。「土偶」は縄文時代に豊作や安産などを祈って作られた人形なので、時代と目的を混同しないようにしましょう。`,
+        point: `渡来人は須恵器・漢字・儒教・仏教・機織り・治水土木技術をもたらし、大和政権の組織づくりを支えました。`
+      },
+      {
+        id: `m11`,
+        era: `era3`,
+        topic: `聖徳太子の政治`,
+        question: `聖徳太子（厩戸皇子）が「冠位十二階（603年）」と「十七条の憲法（604年）」を定めたそれぞれの目的として正しい組み合わせはどれですか。`,
+        choices: [
+          `冠位十二階：家柄にとらわれず能力や功績で人材を登用する ／ 十七条の憲法：役人の心得を示し天皇に従わせる`,
+          `冠位十二階：豪族に土地や人民の私有を認める ／ 十七条の憲法：中国と対等な貿易を行う`,
+          `冠位十二階：全国に国分寺を建てる ／ 十七条の憲法：農民に口分田を分け与える`,
+          `冠位十二階：蘇我氏を倒して公地公民を実現する ／ 十七条の憲法：武士の裁判の基準を定める`
+        ],
+        answer: 0,
+        explanation: `冠位十二階は、氏姓制度のように家柄で地位が決まる仕組みを改め、個人の能力・功績で役人を登用する制度です。十七条の憲法は、豪族同士の争いを防ぎ（「和をもって貴しとなす」）、役人に天皇への服従と仏教尊重の心得を説いたものです。`,
+        point: `「冠位十二階＝人材登用の制度」「十七条の憲法＝役人の道徳・心得」と役割を分けて整理しましょう。`
+      },
+      {
+        id: `m12`,
+        era: `era3`,
+        topic: `大化の改新から律令国家へ`,
+        question: `645年の大化の改新から701年の大宝律令完成に至る出来事を年代順に並べたとき、3番目にあたる出来事はどれですか。`,
+        choices: [
+          `中大兄皇子と中臣鎌足が蘇我氏を倒す（乙巳の変・645年）`,
+          `百済を助けるために出兵した白村江の戦いで唐・新羅連合軍に敗れる（663年）`,
+          `天智天皇の死後、大海人皇子と大友皇子が戦う壬申の乱が起こる（672年）`,
+          `藤原不比等らによって大宝律令が制定される（701年）`
+        ],
+        answer: 2,
+        explanation: `正しい時系列は①乙巳の変・大化の改新（645年）→ ②白村江の戦い（663年）→ ③壬申の乱（672年）→ ④大宝律令制定（701年）です。壬申の乱に勝利した大海人皇子が天武天皇となり、律令国家の基礎を築きました。`,
+        point: `「645大化の改新 → 663白村江 → 672壬申の乱 → 701大宝律令」の因果の流れを追いましょう。`
+      },
+      // Era 4
+      {
+        id: `m13`,
+        era: `era4`,
+        topic: `奈良時代の土地制度と税`,
+        question: `奈良時代に「墾田永年私財法（743年）」が出された背景（理由）と、その結果として起きた社会の大きな変化として正しいものはどれですか。`,
+        choices: [
+          `農民の人口が減って田が余ったため出され、班田収授法が完全に復活した。`,
+          `重い税から逃れる農民の逃亡や口分田の不足を補うため開墾を促した結果、貴族や寺社の荘園が広がり公地公民が崩れた。`,
+          `大仏造立の費用を農民から集めるため出され、すべての私有地が没収された。`,
+          `武士に恩賞として土地を与えるため出され、鎌倉幕府の封建制度につながった。`
+        ],
+        answer: 1,
+        explanation: `租・庸・調・雑役・兵役（防人など）の重い負担から逃亡する農民が増え、口分田も不足したため、朝廷は三世一身の法に続き墾田永年私財法で開墾地の永久私有を認めました。その結果、財力ある貴族や有力寺社が「荘園」を増やし、公地公民の原則が崩れました。`,
+        point: `「重い負担 → 逃亡・田の不足 → 墾田永年私財法 → 荘園拡大・公地公民の崩壊」という必然的な連鎖を理解しましょう。`
+      },
+      {
+        id: `m14`,
+        era: `era4`,
+        topic: `天平文化と歴史書・歌集`,
+        question: `奈良時代の「天平文化」に関する作品・人物・建築の組み合わせとして誤っているものはどれですか。`,
+        choices: [
+          `正倉院：校倉造という建築様式で、聖武天皇ゆかりの品や唐・シルクロードの文物が収められている。`,
+          `貧窮問答歌：山上憶良が『万葉集』に収めた長歌で、重い税や貧しさに苦しむ庶民の現実を描いている。`,
+          `鑑真：唐から度重なる苦難を乗り越えて来日し、正しい戒律を伝え唐招提寺を建てた。`,
+          `古事記・日本書紀：いずれも平安時代に仮名文字を用いて書かれた随筆である。`
+        ],
+        answer: 3,
+        explanation: `『古事記』（712年）と『日本書紀』（720年・漢文）は、天武天皇の命などで編纂が進められ奈良時代に完成した歴史書です。仮名文字を用いた文学や随筆（『枕草子』など）は平安時代の国風文化で花開きました。`,
+        point: `奈良（天平文化）＝鎮護国家・東大寺大仏・正倉院・行基・鑑真・古事記・日本書紀・万葉集！`
+      },
+      {
+        id: `m15`,
+        era: `era4`,
+        topic: `平安初期の改革と仏教`,
+        question: `平安時代初期の政治や外交・仏教について述べた次の文のうち、正しいものはどれですか。`,
+        choices: [
+          `桓武天皇は奈良の仏教勢力の影響から離れるため平安京に遷都し、坂上田村麻呂を征夷大将軍に任じて蝦夷を討伐した。`,
+          `894年に菅原道真は、唐の制度をさらに学ぶため遣唐使の回数を増やすよう提案した。`,
+          `最澄は高野山に金剛峯寺を開いて真言宗を広め、空海は比叡山に延暦寺を開いて天台宗を広めた。`,
+          `平安京への遷都後、朝廷は地方の治安を強化するために常備軍（軍団）の規模を大幅に拡大した。`
+        ],
+        answer: 0,
+        explanation: `桓武天皇は794年に平安京へ遷都し、坂上田村麻呂を蝦夷討伐に派遣しました（財政難のため常備軍は廃止）。894年、菅原道真は唐の衰退を理由に遣唐使の停止を提案しました。また、最澄＝天台宗・比叡山延暦寺、空海＝真言宗・高野山金剛峯寺です。`,
+        point: `「最澄・天台宗・比叡山」「空海・真言宗・高野山」「894年・菅原道真・遣唐使停止」を正確に対応させましょう。`
+      },
+      {
+        id: `m16`,
+        era: `era4`,
+        topic: `摂関政治と国風文化`,
+        question: `10〜11世紀の平安中期に栄えた「国風文化」が生まれた背景と、代表的な文化要素の組み合わせとして正しいものはどれですか。`,
+        choices: [
+          `遣唐使の停止と唐の滅亡により日本独自の感性に合った文化が育ち、仮名文字・寝殿造・大和絵・平等院鳳凰堂などが生まれた。`,
+          `日宋貿易で宋の文化が大量に流入したため、水墨画や枯山水・書院造が貴族の間で流行した。`,
+          `白河上皇が院政を始めたことで武士の文化が中心となり、『平家物語』や金剛力士像が作られた。`,
+          `応仁の乱で京都が荒廃したため、地方の庶民が『源氏物語』や『枕草子』を広めた。`
+        ],
+        answer: 0,
+        explanation: `遣唐使停止（894年）と唐の滅亡（907年）で大陸文化の直輸入から離れた結果、日本の気候・感性に合った「国風文化」が藤原氏の摂関政治のもとで発展しました。浄土信仰の高まりを背景に藤原頼通が建てた平等院鳳凰堂も代表例です。`,
+        point: `国風文化＝仮名文字（源氏物語・枕草子・古今和歌集・土佐日記）、寝殿造、大和絵、浄土信仰（平等院鳳凰堂）。`
+      },
+      // Era 5
+      {
+        id: `m17`,
+        era: `era5`,
+        topic: `武士の誕生と寄進地系荘園`,
+        question: `平安時代に地方で「武士」が誕生し、やがて朝廷内部で地位を高めていった背景として最も適切な説明はどれですか。`,
+        choices: [
+          `朝廷が地方農民に武器を配り、全員を北面の武士に任命したため。`,
+          `常備軍を廃止した朝廷の保護を期待できず、寄進地系荘園などを自衛するため有力農民が武装し、平将門・藤原純友の乱の鎮圧でも朝廷に頼られたため。`,
+          `元寇の襲来に備えて博多湾に石塁を築くため、農民が武士団を結成したため。`,
+          `藤原頼通が摂関政治を維持するため、全国の荘園を武士に分け与えたため。`
+        ],
+        answer: 1,
+        explanation: `朝廷が財政難で常備軍を廃止したため、有力農民（開発領主）は国司の圧力を避けて貴族・寺社へ寄進地系荘園（不輸・不入の権）を作るとともに、自力で土地を守るため武装して武士となりました。平将門の乱・藤原純友の乱を他の武士団が鎮圧したことで武士の力と地位が一気に高まりました。`,
+        point: `「常備軍の廃止＋荘園の自衛 → 武士の誕生 → 反乱鎮圧・北面の武士・保元平治の乱 → 武士の政権へ」という流れです。`
+      },
+      {
+        id: `m18`,
+        era: `era5`,
+        topic: `鎌倉幕府の仕組み`,
+        question: `源頼朝が鎌倉幕府を開いた際の役職や制度について、正しい説明はどれですか。`,
+        choices: [
+          `守護は荘園や公領ごとに置かれ、主に年貢の徴収や土地の管理を行った。`,
+          `地頭は国ごとに置かれ、警察や軍事の任務を担った。`,
+          `将軍と御家人は土地（御恩）と忠誠・奉公で結ばれており、この主従関係の仕組みを封建制度という。`,
+          `問注所は御家人の統率や軍事の拠点として置かれ、侍所は訴訟・裁判を担当した。`
+        ],
+        answer: 2,
+        explanation: `守護（国ごと・警察と軍事）と地頭（荘園・公領ごと・年貢徴収と管理）の役割が逆の選択肢に注意してください。また、侍所＝軍事・御家人統率、政所＝財政・政務、問注所＝訴訟・裁判です。`,
+        point: `「守護＝国・警察軍事」「地頭＝荘園公領・年貢管理」「御恩と奉公＝封建制度」の3点を確実に区別しましょう。`
+      },
+      {
+        id: `m19`,
+        era: `era5`,
+        topic: `執権政治と承久の乱`,
+        question: `1221年の「承久の乱」の経過とその後の影響について、正しく述べているものはどれですか。`,
+        choices: [
+          `後鳥羽上皇が勝利し、北条氏は実権を失って京都の六波羅探題が廃止された。`,
+          `北条政子の演説によって東国の御家人が団結して幕府が勝利し、朝廷を監視する六波羅探題が京都に置かれた。`,
+          `この戦いの直後に源頼朝が征夷大将軍に任命され、鎌倉幕府が成立した。`,
+          `承久の乱の結果、後醍醐天皇による建武の新政が始まった。`
+        ],
+        answer: 1,
+        explanation: `3代将軍源実朝の暗殺後、後鳥羽上皇が北条義時の討伐を命じて承久の乱を起こしましたが、北条政子の演説に奮起した東国武士が幕府方に付き勝利しました。後鳥羽上皇は隠岐へ流され、朝廷監視の六波羅探題が設置されて幕府の支配がさらに強まりました。`,
+        point: `承久の乱（1221年）＝「朝廷の敗北・六波羅探題設置」→ 1232年北条泰時の「御成敗式目（全51条）」へと続きます。`
+      },
+      {
+        id: `m20`,
+        era: `era5`,
+        topic: `鎌倉文化・六仏教と元寇`,
+        question: `鎌倉時代の仏教（鎌倉六仏教）や元寇に関する記述として誤っているものはどれですか。`,
+        choices: [
+          `浄土宗の法然や浄土真宗の親鸞は、阿弥陀仏への念仏による救済を説き、庶民に広く受け入れられた。`,
+          `臨済宗の栄西や曹洞宗の道元が伝えた禅宗は、座禅によって悟りを開く教えで武士の気風に合った。`,
+          `文永の役・弘安の役では8代執権北条時宗が元の要求を拒んで戦い、暴風雨や博多湾の石塁もあって元軍を退けた。`,
+          `元寇に勝利した幕府は、獲得した広大な新しい領地を御家人に十分分け与えることができたため、御家人の不満は解消した。`
+        ],
+        answer: 3,
+        explanation: `元寇は自衛戦争だったため新たに恩賞として与えられる土地がなく、石塁築造の負担や分割相続も重なって御家人は困窮しました。幕府が出した徳政令も効果を上げられず、幕府の弱体化・滅亡（1333年）へとつながりました。`,
+        point: `元寇＝「自衛戦争で恩賞なし → 徳政令も不発 → 御家人の不満拡大 → 幕府滅亡」という因果関係が重要です。`
+      },
+      // Era 6
+      {
+        id: `m21`,
+        era: `era6`,
+        topic: `南北朝の動乱と室町幕府`,
+        question: `鎌倉幕府滅亡後の「建武の新政」から「室町幕府」の仕組みに関する記述として正しいものはどれですか。`,
+        choices: [
+          `後醍醐天皇の建武の新政は武士を厚遇しすぎたため、公家の不満が高まって失敗した。`,
+          `室町幕府は3代将軍足利義満のときに南北朝を統一し、将軍を補佐する役職として執権の代わりに管領が置かれた。`,
+          `室町幕府は関東を支配するために六波羅探題を置き、京都を監視するために鎌倉府を置いた。`,
+          `室町幕府では守護の権限が弱められ、守護大名は姿を消した。`
+        ],
+        answer: 1,
+        explanation: `建武の新政は武士を軽視し公家を重んじた急進的な政治で、二条河原の落書でも皮肉られて崩壊しました。のち足利尊氏が北朝を立てて室町幕府を開き、3代足利義満が南北朝を統一。執権の代わりに「管領」、関東支配のために「鎌倉府（鎌倉公方）」が置かれ、守護は守護大名へと強大化しました。`,
+        point: `鎌倉幕府（執権・六波羅探題）と室町幕府（管領・鎌倉府）の違いを比較表のように押さえましょう。`
+      },
+      {
+        id: `m22`,
+        era: `era6`,
+        topic: `日明貿易（勘合貿易）`,
+        question: `室町時代に3代将軍足利義満が始めた「日明貿易」が「勘合貿易」とも呼ばれる理由と、主な輸出品・輸入品の組み合わせとして正しいものはどれですか。`,
+        choices: [
+          `理由：倭寇（海賊）と正規の貿易船を区別する証明（勘合）を用いたため ／ 輸出：銅・硫黄、輸入：銅銭（明銭）・生糸`,
+          `理由：琉球王国を通じた中継貿易だったため ／ 輸出：金・刀剣、輸入：陶磁器・宋銭`,
+          `理由：アイヌ民族との交易許可証を用いたため ／ 輸出：生糸・銅銭、輸入：銅・硫黄`,
+          `理由：明から日本への朝貢を受け入れる形式だったため ／ 輸出：陶磁器・絹織物、輸入：米・麦`
+        ],
+        answer: 0,
+        explanation: `当時東アジアの海を荒らしていた倭寇と正規の貿易船を区別するため、合札である「勘合」が使われたことから勘合貿易と呼ばれます。日本からは銅や硫黄などを輸出し、明からは銅銭（明銭）や生糸などを輸入して大きな利益を上げました（なお金・刀剣の輸出と陶磁器・宋銭の輸入は平安末期の日宋貿易）。`,
+        point: `「日宋貿易（平清盛・宋銭）」と「日明貿易／勘合貿易（足利義満・明銭・生糸・倭寇対策）」を混同しないように！`
+      },
+      {
+        id: `m23`,
+        era: `era6`,
+        topic: `民衆の自治と下克上`,
+        question: `室町時代の町や農村の暮らし、一揆、応仁の乱に関する記述として誤っているものはどれですか。`,
+        choices: [
+          `金融業を営む土倉、酒造業の酒屋、輸送業の馬借、倉庫業の問などの業者が生まれ、同業者は座という団体を結成した。`,
+          `農村では惣村と呼ばれる自治組織が作られ、領主の不当な要求に対して強訴・逃散・土一揆などで対抗した。`,
+          `8代将軍足利義政の跡継ぎ争いから応仁の乱が起こり、実力で上の者を倒す下克上の風潮が広がった。`,
+          `山城国一揆では、守護大名が農民の自治組織を完全に打ち倒し、京都から追い出した。`
+        ],
+        answer: 3,
+        explanation: `山城国一揆では、農民たちが団結して守護大名を追い出し、約8年間にわたり山城国の自治を行いました。また、加賀の一向一揆では浄土真宗（一向宗）の信者が守護大名を討ち倒して自治を行いました。`,
+        point: `商業（土倉・酒屋・馬借・問・座）、自治都市（堺・博多）、農村（惣村・正長の土一揆）、一揆（山城国一揆・加賀の一向一揆）を整理しましょう。`
+      },
+      {
+        id: `m24`,
+        era: `era6`,
+        topic: `室町文化（北山文化・東山文化）`,
+        question: `室町時代の「東山文化」を象徴する建築様式や文化の組み合わせとして正しいものはどれですか。`,
+        choices: [
+          `金閣寺・寝殿造と武家造と禅宗様の融合・足利義満`,
+          `銀閣寺・書院造（畳・床の間・ふすま）・枯山水・雪舟の水墨画・足利義政`,
+          `東大寺南大門・運慶と快慶の金剛力士像・『新古今和歌集』`,
+          `平等院鳳凰堂・大和絵・紫式部の『源氏物語』`
+        ],
+        answer: 1,
+        explanation: `8代将軍足利義政のころに栄えた東山文化は禅宗の影響が色濃く、銀閣寺（東求堂同仁斎）に用いられた「書院造」（現在の和風建築の基礎）、石と砂で自然を表す「枯山水」、雪舟の「水墨画」、茶の湯などが特徴です。金閣寺は3代将軍義満の「北山文化」です。`,
+        point: `「北山文化（3代義満・金閣寺・公家と武家の融合）」と「東山文化（8代義政・銀閣寺・書院造・枯山水・雪舟）」を対比して覚えましょう。`
+      }
+    ];
+
+    const CLOZE_DATA = [
+      // Era 1 (6)
+      {
+        id: `c1`, era: `era1`, topic: `人類の進化`,
+        parts: [`約700万年前にアフリカに現れた最初の人類は`, `であり、`, `を始めたことで両手が自由になった。`],
+        answers: [`猿人`, `直立二足歩行`],
+        hint: `アウストラロピテクスなどが代表例です。`
+      },
+      {
+        id: `c2`, era: `era1`, topic: `新人と石器`,
+        parts: [`現代人の直接の祖先である`, `は、フランスの`, `やスペインのアルタミラに洞窟壁画を残した。`],
+        answers: [`新人`, `ラスコー`],
+        hint: `旧石器時代は打製石器、新石器時代は磨製石器と農耕・牧畜が始まりました。`
+      },
+      {
+        id: `c3`, era: `era1`, topic: `エジプト・メソポタミア`,
+        parts: [`エジプト文明では象形文字である`, `が使われ、メソポタミア文明では粘土板に刻む`, `文字が使われた。`],
+        answers: [`ヒエログリフ`, `楔形`],
+        hint: `エジプト＝ナイル川・太陽暦、メソポタミア＝ハンムラビ法典・太陰暦です。`
+      },
+      {
+        id: `c4`, era: `era1`, topic: `インダス・中国文明`,
+        parts: [`インダス文明の計画都市`, `には排水設備が整い、中国文明の`, `では漢字の原型となる甲骨文字が使われた。`],
+        answers: [`モヘンジョ・ダロ`, `殷`],
+        hint: `殷は紀元前16世紀ごろ黄河流域に起こり、青銅器も発達しました。`
+      },
+      {
+        id: `c5`, era: `era1`, topic: `秦と漢`,
+        parts: [`初めて中国を統一した秦の始皇帝は`, `を築き、漢の時代にはヨーロッパとも結ぶ`, `（絹の道）が開かれた。`],
+        answers: [`万里の長城`, `シルクロード`],
+        hint: `漢の時代にはインドから仏教が伝わり、紙の製法も改良されました。`
+      },
+      {
+        id: `c6`, era: `era1`, topic: `ギリシャ・ローマ`,
+        parts: [`アレクサンドロス大王の遠征でギリシャ文化とオリエント文化が融合した`, `文化が生まれ、ローマ帝国では4世紀末に`, `が国教となった。`],
+        answers: [`ヘレニズム`, `キリスト教`],
+        hint: `ギリシャの都市国家はポリス、アテネの政治は直接民主政治、ローマの闘技場はコロッセオです。`
+      },
+      // Era 2 (6)
+      {
+        id: `c7`, era: `era2`, topic: `縄文時代のくらし`,
+        parts: [`約1万年前に氷河時代が終わって`, `が形成されると、人々は地面を掘り下げた`, `に定住し、食べかすを捨てた貝塚が残された。`],
+        answers: [`日本列島`, `たて穴住居`],
+        hint: `縄文時代は弓矢を使った狩猟・採集・漁労が中心で、まだ貧富の差がありませんでした。`
+      },
+      {
+        id: `c8`, era: `era2`, topic: `縄文土器と弥生土器`,
+        parts: [`縄文土器は低温焼きで`, `で黒褐色なのに対し、弥生土器は高温焼きで`, `で硬く、赤褐色でシンプルなデザインである。`],
+        answers: [`厚手`, `薄手`],
+        hint: `縄文時代の豊作や安産を祈る女性形の人形は「土偶」といいます。`
+      },
+      {
+        id: `c9`, era: `era2`, topic: `弥生時代の始まり`,
+        parts: [`紀元前4世紀ごろ九州北部に`, `と金属器が伝わり、収穫した米を湿気や害虫から守るため`, `が建てられた。`],
+        answers: [`稲作`, `高床倉庫`],
+        hint: `金属器のうち青銅器は祭り用、鉄器は武器や工具・農具用として使われました。`
+      },
+      {
+        id: `c10`, era: `era2`, topic: `クニの出現と争い`,
+        parts: [`稲作によって人々の間に`, `の差が生まれ、水や土地をめぐる争いから身を守るため周囲を堀で囲んだ`, `が作られた。`],
+        answers: [`貧富`, `環濠集落`],
+        hint: `佐賀県の吉野ヶ里遺跡が代表的な大規模環濠集落です。`
+      },
+      {
+        id: `c11`, era: `era2`, topic: `主な遺跡`,
+        parts: [`日本最大級の縄文集落である三内丸山遺跡は`, `県にあり、モースが発見した大森貝塚は`, `都にある。`],
+        answers: [`青森`, `東京`],
+        hint: `弥生時代の水田跡や高床倉庫跡が残る登呂遺跡は静岡県にあります。`
+      },
+      {
+        id: `c12`, era: `era2`, topic: `奴国と邪馬台国`,
+        parts: [`57年に後漢から`, `（「漢委奴国王」）を授かったのは奴国であり、239年に魏へ使いを送って`, `の称号を得たのは邪馬台国の卑弥呼である。`],
+        answers: [`金印`, `親魏倭王`],
+        hint: `卑弥呼の邪馬台国については中国の史書『魏志倭人伝』に記されています。`
+      },
+      // Era 3 (6)
+      {
+        id: `c13`, era: `era3`, topic: `古墳と大和政権`,
+        parts: [`鍵穴形の`, `が全国へ広がったことは、近畿の大王を中心とする`, `の支配や同盟関係の拡大を示している。`],
+        answers: [`前方後円墳`, `大和政権`],
+        hint: `大阪府にある日本最大級の古墳は大仙古墳（仁徳天皇陵）です。`
+      },
+      {
+        id: `c14`, era: `era3`, topic: `大王の支配と史料`,
+        parts: [`埼玉と熊本の古墳から「`, `」と刻まれた鉄剣が出土し、中国の『`, `』には倭の五王が朝貢したことが記されている。`],
+        answers: [`ワカタケル大王`, `宋書`],
+        hint: `古墳の周囲に置かれた素焼きの土製品は「埴輪」といいます。`
+      },
+      {
+        id: `c15`, era: `era3`, topic: `朝鮮半島と渡来人`,
+        parts: [`朝鮮半島から移住した`, `は、高温で焼く硬い灰色の土器である`, `や漢字・儒教・仏教・土木技術を伝えた。`],
+        answers: [`渡来人`, `須恵器`],
+        hint: `大和政権が百済・伽耶と結び高句麗・新羅と戦った様子は高句麗の好太王碑に刻まれています。`
+      },
+      {
+        id: `c16`, era: `era3`, topic: `聖徳太子の改革`,
+        parts: [`推古天皇の摂政となった聖徳太子は、能力で登用する`, `や役人の心構えを示す`, `を定め、小野妹子らを遣隋使として送った。`],
+        answers: [`冠位十二階`, `十七条の憲法`],
+        hint: `この時期の飛鳥文化では、世界最古の木造建築である法隆寺が建てられました。`
+      },
+      {
+        id: `c17`, era: `era3`, topic: `大化の改新`,
+        parts: [`645年、`, `と中臣鎌足が蘇我氏を倒して`, `を始め、土地と人民を国家の直接支配とする公地公民を目指した。`],
+        answers: [`中大兄皇子`, `大化の改新`],
+        hint: `中大兄皇子はのちに即位して天智天皇となりました。`
+      },
+      {
+        id: `c18`, era: `era3`, topic: `律令国家の確立`,
+        parts: [`663年の`, `で大敗したのち、672年の`, `に勝利した大海人皇子（天武天皇）が律令国家の基礎を築き、持統天皇が藤原京を完成させた。`],
+        answers: [`白村江の戦い`, `壬申の乱`],
+        hint: `701年には藤原不比等らによって大宝律令が制定されました。`
+      },
+      // Era 4 (6)
+      {
+        id: `c19`, era: `era4`, topic: `平城京と律令政治`,
+        parts: [`710年に唐の長安にならって`, `へ遷都され、中央には`, `が置かれ、地方は国・郡・里に分けられた。`],
+        answers: [`平城京`, `二官八省`],
+        hint: `九州には太宰府、東北には多賀城が重要拠点として置かれました。`
+      },
+      {
+        id: `c20`, era: `era4`, topic: `班田収授法と公地公民の崩壊`,
+        parts: [`戸籍をもとに6歳以上の男女へ口分田を分け与える`, `が行われたが、重い税による農民の逃亡や田の不足により743年に`, `が出され荘園が拡大した。`],
+        answers: [`班田収授法`, `墾田永年私財法`],
+        hint: `税には租（米）・調（特産物）・庸（布）・雑役・兵役（防人など）がありました。`
+      },
+      {
+        id: `c21`, era: `era4`, topic: `鎮護国家と天平文化`,
+        parts: [`社会不安を仏教で鎮めようとした`, `は国分寺や東大寺の大仏を造立し、唐からは`, `が来日して戒律を伝えた。`],
+        answers: [`聖武天皇`, `鑑真`],
+        hint: `大仏造立に協力した行基や、正倉院の校倉造、『古事記』『日本書紀』『万葉集』も天平文化の重要語句です。`
+      },
+      {
+        id: `c22`, era: `era4`, topic: `平安京と新しい仏教`,
+        parts: [`794年に`, `が平安京へ遷都し、仏教では比叡山延暦寺の`, `（天台宗）と高野山金剛峯寺の空海（真言宗）が密教を伝えた。`],
+        answers: [`桓武天皇`, `最澄`],
+        hint: `桓武天皇は坂上田村麻呂を征夷大将軍に任命し、財政難のため常備軍を廃止しました。`
+      },
+      {
+        id: `c23`, era: `era4`, topic: `摂関政治と国風文化`,
+        parts: [`894年に`, `が遣唐使の停止を提案したのち日本独自の`, `が栄え、藤原道長・頼通の時代に摂関政治が全盛を迎えた。`],
+        answers: [`菅原道真`, `国風文化`],
+        hint: `仮名文字で書かれた『源氏物語』（紫式部）・『枕草子』（清少納言）・『土佐日記』（紀貫之）や寝殿造、大和絵が代表です。`
+      },
+      {
+        id: `c24`, era: `era4`, topic: `浄土信仰と院政の始まり`,
+        parts: [`末法思想を背景に極楽浄土を願う`, `が広がり藤原頼通が`, `を建て、11世紀後半には白河上皇が院政を始めた。`],
+        answers: [`浄土信仰`, `平等院鳳凰堂`],
+        hint: `白河上皇は「北面の武士」と呼ばれる子飼いの武士団を用いて実権を握りました。`
+      },
+      // Era 5 (6)
+      {
+        id: `c25`, era: `era5`, topic: `荘園の仕組みと武士の乱`,
+        parts: [`有力農民が寺社・貴族に所有権を譲る`, `では「不輸の権」と「`, `」が認められ、939年には関東で平将門の乱が起こった。`],
+        answers: [`寄進地系荘園`, `不入の権`],
+        hint: `同年、瀬戸内海では藤原純友の乱も起こり、これらを鎮圧した武士の地位が上がりました。`
+      },
+      {
+        id: `c26`, era: `era5`, topic: `平氏政権と源平の争乱`,
+        parts: [`日宋貿易を独占して太政大臣となった`, `の死後、1185年に源義経が`, `の戦いで平氏を滅ぼした。`],
+        answers: [`平清盛`, `壇ノ浦`],
+        hint: `1156年の保元の乱、1159年の平治の乱で武士が政治の実権を左右するようになりました。`
+      },
+      {
+        id: `c27`, era: `era5`, topic: `鎌倉幕府と封建制度`,
+        parts: [`源頼朝は国ごとに`, `、荘園・公領ごとに地頭を置く権利を得て、将軍と御家人が`, `で結ばれる封建制度を築いた。`],
+        answers: [`守護`, `御恩と奉公`],
+        hint: `幕府の機関には侍所（軍事）・政所（政務財政）・問注所（裁判）がありました。`
+      },
+      {
+        id: `c28`, era: `era5`, topic: `執権政治と武家法`,
+        parts: [`1221年の`, `に勝利した幕府は京都に六波羅探題を置き、1232年には3代執権`, `が初の武家法である御成敗式目を制定した。`],
+        answers: [`承久の乱`, `北条泰時`],
+        hint: `御成敗式目は貞永元年制定のため貞永式目とも呼ばれます。`
+      },
+      {
+        id: `c29`, era: `era5`, topic: `鎌倉文化と鎌倉六仏教`,
+        parts: [`東大寺南大門の金剛力士像は`, `・快慶の作で、仏教では`, `や親鸞らの念仏三宗、栄西・道元らの禅宗、日蓮宗が生まれた。`],
+        answers: [`運慶`, `法然`],
+        hint: `文学では『新古今和歌集』『平家物語』『方丈記』（鴨長明）『徒然草』（兼好法師）が有名です。`
+      },
+      {
+        id: `c30`, era: `era5`, topic: `元寇と鎌倉幕府の滅亡`,
+        parts: [`8代執権`, `は文永の役・弘安の役（元寇）を退けたが恩賞不足で御家人が困窮し、`, `も効果を上げられず1333年に幕府は滅亡した。`],
+        answers: [`北条時宗`, `徳政令`],
+        hint: `倒幕には後醍醐天皇と足利尊氏・新田義貞・楠木正成らが協力しました。`
+      },
+      // Era 6 (6)
+      {
+        id: `c31`, era: `era6`, topic: `建武の新政と南北朝`,
+        parts: [`後醍醐天皇の`, `は武士の不満で失敗し、足利尊氏が北朝を立てて`, `が始まったのち、3代将軍足利義満が統一した。`],
+        answers: [`建武の新政`, `南北朝の動乱`],
+        hint: `二条河原の落書は、建武の新政の混乱を皮肉ったものです。`
+      },
+      {
+        id: `c32`, era: `era6`, topic: `室町幕府と日明貿易`,
+        parts: [`室町幕府では将軍を補佐する`, `が置かれ、3代将軍義満は倭寇と貿易船を区別する`, `を用いて日明貿易を行った。`],
+        answers: [`管領`, `勘合`],
+        hint: `関東を支配する鎌倉府（鎌倉公方）が置かれ、地方では守護大名が強大化しました。`
+      },
+      {
+        id: `c33`, era: `era6`, topic: `商業と自治都市`,
+        parts: [`室町時代には金融業の`, `や輸送業の馬借などが現れて同業者の`, `を結成し、堺や博多などの自治都市が栄えた。`],
+        answers: [`土倉`, `座`],
+        hint: `京都では町衆が祇園祭を行い、酒造業の酒屋や倉庫業の問も発達しました。`
+      },
+      {
+        id: `c34`, era: `era6`, topic: `惣村と一揆`,
+        parts: [`農村では自治組織の`, `が作られて強訴や`, `で領主に対抗し、1428年には徳政令を求める正長の土一揆が起きた。`],
+        answers: [`惣村`, `逃散`],
+        hint: `一揆が拡大し、山城国一揆や加賀の一向一揆では民衆や信者による自治が行われました。`
+      },
+      {
+        id: `c35`, era: `era6`, topic: `応仁の乱と戦国大名`,
+        parts: [`8代将軍足利義政の跡継ぎ争いから11年に及ぶ`, `が起こり、実力で上の者を倒す`, `の風潮から戦国大名が登場した。`],
+        answers: [`応仁の乱`, `下克上`],
+        hint: `戦国大名はそれぞれ独自の分国法を定めて領国を治めました。`
+      },
+      {
+        id: `c36`, era: `era6`, topic: `室町文化と芸能`,
+        parts: [`足利義満の`, `には金閣寺、足利義政の東山文化には銀閣寺の`, `や枯山水・雪舟の水墨画が代表として挙げられ、能は観阿弥・世阿弥が大成させた。`],
+        answers: [`北山文化`, `書院造`],
+        hint: `狂言・連歌・御伽草子（一寸法師など）や足利学校も室町時代の文化・教育です。`
+      }
+    ];
+
+    const DRILLS_DATA = [
+      {
+        id: `d1`,
+        era: `era1`,
+        type: `order`,
+        title: `【並び替え】人類の出現から中国統一までの流れ`,
+        description: `古い時代から新しい時代の順に並べ替えてください（矢印ボタンで上下に移動）。`,
+        items: [
+          { id: `d1_1`, text: `アフリカに猿人が現れ、直立二足歩行と打製石器の使用を始める`, note: `約700万年前` },
+          { id: `d1_2`, text: `原人が火や言葉を使って氷河期の寒さをしのぐ`, note: `約240万年前` },
+          { id: `d1_3`, text: `新人がラスコーなどの洞窟壁画を残す`, note: `約20万年前` },
+          { id: `d1_4`, text: `黄河流域に殷が起こり、甲骨文字や青銅器が使われる`, note: `紀元前16世紀ごろ` },
+          { id: `d1_5`, text: `秦の始皇帝が初めて中国を統一し、万里の長城を築く`, note: `紀元前221年` }
+        ],
+        explanation: `人類は「猿人 → 原人 → 新人」の順に進化し、約1万年前に農耕・牧畜が始まったのち四大文明が誕生。中国では殷・周・春秋戦国を経て秦の始皇帝が初めて統一しました。`
+      },
+      {
+        id: `d2`,
+        era: `era2`,
+        type: `classify`,
+        title: `【時代比較】縄文時代と弥生時代の仕分け`,
+        description: `それぞれの語句・特徴が「縄文時代」と「弥生時代」のどちらに当てはまるか選んでください。`,
+        categories: [`縄文時代`, `弥生時代`],
+        items: [
+          { id: `d2_1`, label: `低温で焼かれた厚手・黒褐色の土器`, answer: `縄文時代` },
+          { id: `d2_2`, label: `高温で焼かれた薄手・赤褐色で実用的な土器`, answer: `弥生時代` },
+          { id: `d2_3`, label: `収穫した米を湿気や害虫から守る高床倉庫`, answer: `弥生時代` },
+          { id: `d2_4`, label: `豊作や安産・魔除けを祈って作られた土偶`, answer: `縄文時代` },
+          { id: `d2_5`, label: `モースが発見した大森貝塚（東京都）や三内丸山遺跡（青森県）`, answer: `縄文時代` },
+          { id: `d2_6`, label: `堀で囲んだ環濠集落の吉野ヶ里遺跡（佐賀県）や登呂遺跡（静岡県）`, answer: `弥生時代` }
+        ],
+        explanation: `狩猟採集から水田稲作への変化により、土器は「煮炊き中心の装飾的な深鉢」から「貯蔵・煮炊きに用途分化した硬い土器」へ、集落は「定住ムラ」から「貧富・争いを伴う環濠集落」へと変化しました。`
+      },
+      {
+        id: `d3`,
+        era: `era3`,
+        type: `order`,
+        title: `【並び替え】古墳時代〜律令国家完成への道`,
+        description: `大和政権から大宝律令制定までの重要な転換点を古い順に並べ替えてください。`,
+        items: [
+          { id: `d3_1`, text: `全国に前方後円墳が広がり、ワカタケル大王が勢力を広げる`, note: `3世紀後半〜5世紀` },
+          { id: `d3_2`, text: `聖徳太子が冠位十二階・十七条の憲法を定め、遣隋使を派遣`, note: `603〜607年` },
+          { id: `d3_3`, text: `中大兄皇子と中臣鎌足が蘇我氏を倒し、大化の改新が始まる`, note: `645年` },
+          { id: `d3_4`, text: `百済を助けて出兵した白村江の戦いで唐・新羅連合軍に敗れる`, note: `663年` },
+          { id: `d3_5`, text: `壬申の乱に勝利した天武天皇が律令国家の基礎を築く`, note: `672年` },
+          { id: `d3_6`, text: `文武天皇のもと、藤原不比等らが大宝律令を完成させる`, note: `701年` }
+        ],
+        explanation: `豪族連合の大和政権から、聖徳太子の改革と大化の改新による公地公民の宣言、白村江の敗戦による危機感と壬申の乱を経て、701年の大宝律令で天皇中心の律令国家が完成しました。`
+      },
+      {
+        id: `d4`,
+        era: `era4`,
+        type: `order`,
+        title: `【並び替え】奈良の律令崩壊から平安・院政へ`,
+        description: `律令政治の成立から武士が中央政治に組み込まれるまでの流れを古い順に並べ替えてください。`,
+        items: [
+          { id: `d4_1`, text: `平城京へ遷都され、班田収授法や租・庸・調による律令政治が進む`, note: `710年〜` },
+          { id: `d4_2`, text: `開墾を促すため墾田永年私財法が出され、荘園が拡大する`, note: `743年` },
+          { id: `d4_3`, text: `桓武天皇が平安京へ遷都し、財政難のため常備軍を廃止する`, note: `794年〜` },
+          { id: `d4_4`, text: `菅原道真の提案で遣唐使が停止され、国風文化が育つ`, note: `894年〜` },
+          { id: `d4_5`, text: `藤原道長・頼通の時代に摂関政治が全盛を迎え、平等院鳳凰堂が建つ`, note: `11世紀` },
+          { id: `d4_6`, text: `白河上皇が院政を始め、北面の武士を重用する`, note: `1086年〜` }
+        ],
+        explanation: `重い税と口分田不足から「墾田永年私財法」が出されて公地公民が崩れ、平安遷都と常備軍廃止を経て藤原氏の摂関政治・国風文化へ、さらに白河上皇の院政から武士の台頭へと必然的につながりました。`
+      },
+      {
+        id: `d5`,
+        era: `era5`,
+        type: `order`,
+        title: `【並び替え】鎌倉幕府の成立・危機・滅亡`,
+        description: `平氏滅亡から鎌倉幕府が滅びるまでを古い順に並べ替えてください。`,
+        items: [
+          { id: `d5_1`, text: `源義経が壇ノ浦の戦いで平氏を滅ぼし、頼朝が守護・地頭の設置を認めさせる`, note: `1185年` },
+          { id: `d5_2`, text: `後鳥羽上皇との承久の乱に幕府が勝利し、六波羅探題を設置する`, note: `1221年` },
+          { id: `d5_3`, text: `3代執権北条泰時が初の武家法である御成敗式目を制定する`, note: `1232年` },
+          { id: `d5_4`, text: `8代執権北条時宗が文永の役・弘安の役（元寇）で元軍を退ける`, note: `1274・1281年` },
+          { id: `d5_5`, text: `後醍醐天皇・足利尊氏・新田義貞・楠木正成らの働きで鎌倉幕府が滅亡する`, note: `1333年` }
+        ],
+        explanation: `守護・地頭から御成敗式目で武士社会のルールが整いましたが、元寇という自衛戦争で恩賞を出せず、徳政令も不発に終わったことで御家人の不満が高まり、1333年に滅亡しました。`
+      },
+      {
+        id: `d6`,
+        era: `era6`,
+        type: `classify`,
+        title: `【文化・宗教比較】鎌倉仏教と室町文化の分類`,
+        description: `それぞれの人物・作品・寺院がどの区分に当てはまるか選んでください。`,
+        categories: [`念仏・日蓮`, `禅宗`, `北山文化`, `東山文化`],
+        items: [
+          { id: `d6_1`, label: `法然（浄土宗）・親鸞（浄土真宗）・一遍（時宗）・日蓮（日蓮宗）`, answer: `念仏・日蓮` },
+          { id: `d6_2`, label: `栄西（臨済宗）・道元（曹洞宗）`, answer: `禅宗` },
+          { id: `d6_3`, label: `足利義満・金閣寺（寝殿造＋武家造＋禅宗様の融合）`, answer: `北山文化` },
+          { id: `d6_4`, label: `足利義政・銀閣寺・書院造・枯山水・雪舟の水墨画`, answer: `東山文化` }
+        ],
+        explanation: `念仏三宗はわかりやすさから庶民に広く浸透し、禅宗は座禅で精神を鍛えるため武士に好まれました。室町時代には足利義満の華やかな「北山文化」から、足利義政の侘び寂びや禅の影響が濃い「東山文化」へ発展しました。`
+      }
+    ];
+
+    // Application state (persisted via window.notebookAppApi)
+    let appState = {
+      mode: `mcq`,
+      eraFilter: `all`,
+      weakOnly: false,
+      currentMcqId: `m1`,
+      mcqAnswers: {},       // { m1: chosenIndex }
+      clozeRevealed: {},    // { "c1_0": true }
+      clozeMastery: {},     // { c1: "ok" | "retry" }
+      drillOrder: {},       // { d1: [itemId, ...] }
+      drillClassify: {},    // { d2: { d2_1: "縄文時代" } }
+      drillChecked: {}      // { d1: true | false } (true = all correct)
+    };
+
+    function getShuffledDefaultOrder(drill) {
+      // Deterministic non-sorted initial arrangement so user actively solves it
+      const ids = drill.items.map(function(it) { return it.id; });
+      if (ids.length === 5) return [ids[2], ids[0], ids[4], ids[1], ids[3]];
+      if (ids.length === 6) return [ids[3], ids[1], ids[5], ids[0], ids[4], ids[2]];
+      return ids.slice().reverse();
+    }
+
+    function ensureDrillDefaults() {
+      DRILLS_DATA.forEach(function(drill) {
+        if (drill.type === `order`) {
+          if (!Array.isArray(appState.drillOrder[drill.id]) || appState.drillOrder[drill.id].length !== drill.items.length) {
+            appState.drillOrder[drill.id] = getShuffledDefaultOrder(drill);
+          }
+        } else if (drill.type === `classify`) {
+          if (!appState.drillClassify[drill.id]) {
+            appState.drillClassify[drill.id] = {};
+          }
+        }
+      });
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silently ignore persistence errors in offline preview
+      }
+    }
+
+    function showStatus(msg) {
+      const banner = document.getElementById(`status-banner`);
+      if (!banner) return;
+      banner.textContent = msg;
+      banner.classList.add(`visible`);
+      setTimeout(function() {
+        const b = document.getElementById(`status-banner`);
+        if (b && b.textContent === msg) {
+          b.classList.remove(`visible`);
+        }
+      }, 3200);
+    }
+
+    function computeStats() {
+      let mcqAttempted = 0;
+      let mcqCorrect = 0;
+      MCQ_DATA.forEach(function(q) {
+        if (typeof appState.mcqAnswers[q.id] === `number`) {
+          mcqAttempted += 1;
+          if (appState.mcqAnswers[q.id] === q.answer) mcqCorrect += 1;
+        }
+      });
+
+      let clozeOk = 0;
+      let clozeRetry = 0;
+      CLOZE_DATA.forEach(function(c) {
+        if (appState.clozeMastery[c.id] === `ok`) clozeOk += 1;
+        else if (appState.clozeMastery[c.id] === `retry`) clozeRetry += 1;
+      });
+
+      let drillCleared = 0;
+      DRILLS_DATA.forEach(function(d) {
+        if (appState.drillChecked[d.id] === true) drillCleared += 1;
+      });
+
+      const totalItems = MCQ_DATA.length + CLOZE_DATA.length + DRILLS_DATA.length;
+      const doneItems = mcqCorrect + clozeOk + drillCleared;
+      const totalRate = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+      const mcqRate = mcqAttempted > 0 ? Math.round((mcqCorrect / mcqAttempted) * 100) : null;
+
+      return {
+        mcqAttempted, mcqCorrect, mcqRate,
+        clozeOk, clozeRetry,
+        drillCleared,
+        totalItems, doneItems, totalRate
+      };
+    }
+
+    function computeEraProgress(eraId) {
+      const mList = MCQ_DATA.filter(function(q) { return q.era === eraId; });
+      const cList = CLOZE_DATA.filter(function(c) { return c.era === eraId; });
+      const dList = DRILLS_DATA.filter(function(d) { return d.era === eraId; });
+      const total = mList.length + cList.length + dList.length;
+      let done = 0;
+      mList.forEach(function(q) { if (appState.mcqAnswers[q.id] === q.answer) done += 1; });
+      cList.forEach(function(c) { if (appState.clozeMastery[c.id] === `ok`) done += 1; });
+      dList.forEach(function(d) { if (appState.drillChecked[d.id] === true) done += 1; });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { total, done, pct };
+    }
+
+    function renderStats() {
+      const s = computeStats();
+      const elTotalRate = document.getElementById(`kpi-total-rate`);
+      const elTotalDetail = document.getElementById(`kpi-total-detail`);
+      const elMcqRate = document.getElementById(`kpi-mcq-rate`);
+      const elMcqDetail = document.getElementById(`kpi-mcq-detail`);
+      const elClozeCount = document.getElementById(`kpi-cloze-count`);
+      const elClozeRetry = document.getElementById(`kpi-cloze-retry`);
+      const elDrillCount = document.getElementById(`kpi-drill-count`);
+
+      if (elTotalRate) elTotalRate.textContent = `${s.totalRate}%`;
+      if (elTotalDetail) elTotalDetail.textContent = `${s.doneItems} / ${s.totalItems} 項目達成`;
+      if (elMcqRate) elMcqRate.textContent = s.mcqRate === null ? `—` : `${s.mcqRate}%`;
+      if (elMcqDetail) elMcqDetail.textContent = `${s.mcqCorrect} 問正解（${s.mcqAttempted} / ${MCQ_DATA.length} 問解答）`;
+      if (elClozeCount) elClozeCount.textContent = `${s.clozeOk} / ${CLOZE_DATA.length}`;
+      if (elClozeRetry) elClozeRetry.textContent = `要復習 ${s.clozeRetry} 件`;
+      if (elDrillCount) elDrillCount.textContent = `${s.drillCleared} / ${DRILLS_DATA.length}`;
+
+      const strip = document.getElementById(`era-strip`);
+      if (!strip) return;
+      strip.innerHTML = ERAS.map(function(era) {
+        const p = computeEraProgress(era.id);
+        const isActive = appState.eraFilter === era.id ? `active` : ``;
+        return `
+          <button type="button" class="era-tile ${isActive}" onclick="toggleEraTile('${era.id}')" aria-pressed="${appState.eraFilter === era.id}">
+            <span class="era-tile-num">${era.num}</span>
+            <span class="era-tile-name">${era.name}</span>
+            <div class="era-bar-track"><div class="era-bar-fill" style="width:${p.pct}%"></div></div>
+            <span class="era-tile-stat">${p.done}/${p.total} (${p.pct}%)</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function syncControlsUI() {
+      const modes = [`mcq`, `cloze`, `drill`];
+      modes.forEach(function(m) {
+        const btn = document.getElementById(`tab-${m}`);
+        if (btn) {
+          const active = appState.mode === m;
+          btn.classList.toggle(`active`, active);
+          btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+        }
+      });
+      const sel = document.getElementById(`era-select`);
+      if (sel) sel.value = appState.eraFilter;
+      const chk = document.getElementById(`weak-only-check`);
+      if (chk) chk.checked = Boolean(appState.weakOnly);
+    }
+
+    function getFilteredMcq() {
+      return MCQ_DATA.filter(function(q) {
+        if (appState.eraFilter !== `all` && q.era !== appState.eraFilter) return false;
+        if (appState.weakOnly) {
+          const ans = appState.mcqAnswers[q.id];
+          if (typeof ans === `number` && ans === q.answer) return false;
+        }
+        return true;
+      });
+    }
+
+    function getFilteredCloze() {
+      return CLOZE_DATA.filter(function(c) {
+        if (appState.eraFilter !== `all` && c.era !== appState.eraFilter) return false;
+        if (appState.weakOnly && appState.clozeMastery[c.id] === `ok`) return false;
+        return true;
+      });
+    }
+
+    function getFilteredDrills() {
+      return DRILLS_DATA.filter(function(d) {
+        if (appState.eraFilter !== `all` && d.era !== appState.eraFilter) return false;
+        if (appState.weakOnly && appState.drillChecked[d.id] === true) return false;
+        return true;
+      });
+    }
+
+    function getEraName(eraId) {
+      const found = ERAS.find(function(e) { return e.id === eraId; });
+      return found ? `${found.num} ${found.full}` : ``;
+    }
+
+    function renderWorkspace() {
+      const ws = document.getElementById(`workspace`);
+      if (!ws) return;
+
+      if (appState.mode === `mcq`) {
+        renderMcqWorkspace(ws);
+      } else if (appState.mode === `cloze`) {
+        renderClozeWorkspace(ws);
+      } else {
+        renderDrillWorkspace(ws);
+      }
+    }
+
+    function renderMcqWorkspace(ws) {
+      const list = getFilteredMcq();
+      if (list.length === 0) {
+        ws.innerHTML = `
+          <div class="empty-state">
+            <h2 class="section-title">この条件の未解答・誤答問題はありません</h2>
+            <p class="section-note">選択した範囲の4択問題はすべて正解済みです。全問をもう一度確認するか、他の時代を選んでください。</p>
+            <button type="button" class="btn-primary" onclick="clearWeakFilter()">すべての問題を表示する</button>
+          </div>
+        `;
+        return;
+      }
+
+      let idx = list.findIndex(function(q) { return q.id === appState.currentMcqId; });
+      if (idx === -1) {
+        idx = 0;
+        appState.currentMcqId = list[0].id;
+      }
+      const q = list[idx];
+      const chosen = appState.mcqAnswers[q.id];
+      const answered = typeof chosen === `number`;
+      const isCorrect = answered && chosen === q.answer;
+      const choiceLabels = [`ア`, `イ`, `ウ`, `エ`];
+
+      const dotsHtml = list.map(function(item, i) {
+        const ans = appState.mcqAnswers[item.id];
+        let cls = `q-dot`;
+        if (item.id === q.id) cls += ` current`;
+        if (typeof ans === `number`) {
+          cls += ans === item.answer ? ` correct` : ` wrong`;
+        }
+        return `<button type="button" class="${cls}" onclick="selectMcq('${item.id}')" aria-label="第${i + 1}問">${i + 1}</button>`;
+      }).join(``);
+
+      const choicesHtml = q.choices.map(function(text, i) {
+        let cls = `choice-btn`;
+        if (answered) {
+          if (i === q.answer) cls += ` is-correct`;
+          else if (i === chosen) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" onclick="answerMcq('${q.id}', ${i})" ${answered ? `disabled` : ``}>
+            <span class="choice-index">${choiceLabels[i]}</span>
+            <span>${text}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let explainHtml = ``;
+      if (answered) {
+        explainHtml = `
+          <div class="explanation-box ${isCorrect ? `` : `is-wrong-box`}">
+            <div class="verdict-line">
+              <span class="verdict-badge ${isCorrect ? `ok` : `ng`}">${isCorrect ? `正解` : `不正解`}</span>
+              <span>正解は「${choiceLabels[q.answer]}」です</span>
+            </div>
+            <p class="explanation-text">${q.explanation}</p>
+            <p class="point-note">定期テストの要点：${q.point}</p>
+          </div>
+        `;
+      }
+
+      const prevDisabled = idx <= 0 ? `disabled` : ``;
+      const nextDisabled = idx >= list.length - 1 ? `disabled` : ``;
+
+      ws.innerHTML = `
+        <div class="question-sheet">
+          <div class="q-navigator" aria-label="問題番号ナビゲーション">${dotsHtml}</div>
+          <div class="q-meta">
+            <div class="tag-row">
+              <span class="tag">${getEraName(q.era)}</span>
+              <span class="tag">${q.topic}</span>
+            </div>
+            <span class="q-counter">第 ${idx + 1} 問 / ${list.length} 問</span>
+          </div>
+          <p class="q-prompt">${q.question}</p>
+          <div class="choices-grid">${choicesHtml}</div>
+          ${explainHtml}
+          <div class="q-nav-footer">
+            <div class="action-group">
+              <button type="button" class="btn-secondary" onclick="stepMcq(-1)" ${prevDisabled}>前の問題</button>
+              ${answered ? `<button type="button" class="btn-secondary" onclick="retryMcq('${q.id}')">この問題を解き直す</button>` : ``}
+            </div>
+            <button type="button" class="btn-primary" onclick="stepMcq(1)" ${nextDisabled}>次の問題へ</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClozeWorkspace(ws) {
+      const list = getFilteredCloze();
+      if (list.length === 0) {
+        ws.innerHTML = `
+          <div class="empty-state">
+            <h2 class="section-title">この条件の未習得・要復習カードはありません</h2>
+            <p class="section-note">すべての穴埋めチェックを「覚えた」にしました。全項目を表示して見直すこともできます。</p>
+            <button type="button" class="btn-primary" onclick="clearWeakFilter()">すべてのカードを表示する</button>
+          </div>
+        `;
+        return;
+      }
+
+      const cardsHtml = list.map(function(c, idx) {
+        const status = appState.clozeMastery[c.id];
+        let sentenceHtml = ``;
+        for (let i = 0; i < c.parts.length; i += 1) {
+          sentenceHtml += c.parts[i];
+          if (i < c.answers.length) {
+            const key = `${c.id}_${i}`;
+            const revealed = Boolean(appState.clozeRevealed[key]);
+            const label = revealed ? c.answers[i] : `空欄 ${i + 1}（タップ）`;
+            sentenceHtml += `<button type="button" class="blank-btn ${revealed ? `revealed` : ``}" onclick="toggleBlank('${key}')" aria-pressed="${revealed}">${label}</button>`;
+          }
+        }
+        return `
+          <article class="cloze-card ${status === `ok` ? `mastered` : ``}">
+            <div class="cloze-card-head">
+              <div class="tag-row">
+                <span class="tag">${getEraName(c.era)}</span>
+                <span class="tag">${c.topic}</span>
+              </div>
+              <span class="q-counter">No.${idx + 1}</span>
+            </div>
+            <p class="cloze-sentence">${sentenceHtml}</p>
+            <div class="cloze-footer">
+              <p class="cloze-hint">補足：${c.hint}</p>
+              <div class="mastery-toggle-group">
+                <button type="button" class="rate-btn ${status === `ok` ? `active-ok` : ``}" onclick="setClozeMastery('${c.id}', 'ok')">覚えた</button>
+                <button type="button" class="rate-btn ${status === `retry` ? `active-retry` : ``}" onclick="setClozeMastery('${c.id}', 'retry')">もう一度</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      ws.innerHTML = `
+        <div class="cloze-toolbar">
+          <span class="section-note">空欄をタップすると重要語句が表示されます（表示中：${list.length} 件）</span>
+          <div class="action-group">
+            <button type="button" class="btn-secondary" onclick="setAllBlanks(true)">すべて開く</button>
+            <button type="button" class="btn-secondary" onclick="setAllBlanks(false)">すべて隠す</button>
+          </div>
+        </div>
+        <div class="cloze-list">${cardsHtml}</div>
+      `;
+    }
+
+    function renderDrillWorkspace(ws) {
+      const list = getFilteredDrills();
+      if (list.length === 0) {
+        ws.innerHTML = `
+          <div class="empty-state">
+            <h2 class="section-title">この条件の未クリア演習はありません</h2>
+            <p class="section-note">選択した範囲の並び替え・比較演習はすべてクリア済みです。</p>
+            <button type="button" class="btn-primary" onclick="clearWeakFilter()">すべて表示する</button>
+          </div>
+        `;
+        return;
+      }
+
+      const html = list.map(function(drill) {
+        const checked = appState.drillChecked[drill.id];
+        if (drill.type === `order`) {
+          const orderIds = appState.drillOrder[drill.id] || [];
+          const itemsHtml = orderIds.map(function(itemId, pos) {
+            const item = drill.items.find(function(it) { return it.id === itemId; });
+            if (!item) return ``;
+            const correctId = drill.items[pos].id;
+            let rowCls = `order-item`;
+            if (typeof checked === `boolean`) {
+              rowCls += itemId === correctId ? ` checked-ok` : ` checked-ng`;
+            }
+            const upDis = pos === 0 ? `disabled` : ``;
+            const dnDis = pos === orderIds.length - 1 ? `disabled` : ``;
+            return `
+              <div class="${rowCls}">
+                <div class="order-item-main">
+                  <span class="order-rank">${pos + 1}</span>
+                  <div>
+                    <div>${item.text}</div>
+                    ${typeof checked === `boolean` ? `<div class="cloze-hint">${item.note}</div>` : ``}
+                  </div>
+                </div>
+                <div class="order-controls">
+                  <button type="button" class="move-btn" onclick="moveOrderItem('${drill.id}', ${pos}, -1)" ${upDis} aria-label="上へ移動">↑</button>
+                  <button type="button" class="move-btn" onclick="moveOrderItem('${drill.id}', ${pos}, 1)" ${dnDis} aria-label="下へ移動">↓</button>
+                </div>
+              </div>
+            `;
+          }).join(``);
+
+          return `
+            <section class="drill-card">
+              <div class="q-meta">
+                <span class="tag">${getEraName(drill.era)}</span>
+                ${checked === true ? `<span class="verdict-badge ok">完全正解</span>` : ``}
+                ${checked === false ? `<span class="verdict-badge ng">順序を見直そう</span>` : ``}
+              </div>
+              <h3 class="drill-title">${drill.title}</h3>
+              <p class="drill-desc">${drill.description}</p>
+              <div class="order-list">${itemsHtml}</div>
+              ${typeof checked === `boolean` ? `
+                <div class="explanation-box ${checked ? `` : `is-wrong-box`}">
+                  <p class="explanation-text">${drill.explanation}</p>
+                </div>
+              ` : ``}
+              <div class="q-nav-footer">
+                <button type="button" class="btn-secondary" onclick="resetSingleDrill('${drill.id}')">順番をシャッフル</button>
+                <button type="button" class="btn-primary" onclick="checkOrderDrill('${drill.id}')">答え合わせ</button>
+              </div>
+            </section>
+          `;
+        }
+
+        // Classify drill
+        const map = appState.drillClassify[drill.id] || {};
+        const rowsHtml = drill.items.map(function(item) {
+          const picked = map[item.id];
+          let rowCls = `classify-row`;
+          if (typeof checked === `boolean`) {
+            rowCls += picked === item.answer ? ` checked-ok` : ` checked-ng`;
+          }
+          const btns = drill.categories.map(function(cat) {
+            const sel = picked === cat ? `selected` : ``;
+            return `<button type="button" class="cat-btn ${sel}" onclick="pickClassify('${drill.id}', '${item.id}', '${cat}')">${cat}</button>`;
+          }).join(``);
+          return `
+            <div class="${rowCls}">
+              <span>${item.label}</span>
+              <div class="classify-options">${btns}</div>
+            </div>
+          `;
+        }).join(``);
+
+        return `
+          <section class="drill-card">
+            <div class="q-meta">
+              <span class="tag">${getEraName(drill.era)}</span>
+              ${checked === true ? `<span class="verdict-badge ok">全問正解</span>` : ``}
+              ${checked === false ? `<span class="verdict-badge ng">一部見直し</span>` : ``}
+            </div>
+            <h3 class="drill-title">${drill.title}</h3>
+            <p class="drill-desc">${drill.description}</p>
+            <div class="classify-list">${rowsHtml}</div>
+            ${typeof checked === `boolean` ? `
+              <div class="explanation-box ${checked ? `` : `is-wrong-box`}">
+                <p class="explanation-text">${drill.explanation}</p>
+              </div>
+            ` : ``}
+            <div class="q-nav-footer">
+              <button type="button" class="btn-secondary" onclick="resetSingleDrill('${drill.id}')">選択をクリア</button>
+              <button type="button" class="btn-primary" onclick="checkClassifyDrill('${drill.id}')">答え合わせ</button>
+            </div>
+          </section>
+        `;
+      }).join(``);
+
+      ws.innerHTML = `<div class="drill-grid">${html}</div>`;
+    }
+
+    function renderAll() {
+      renderStats();
+      syncControlsUI();
+      renderWorkspace();
+    }
+
+    // Hoisted global handlers for inline onclick/onchange
+    function switchMode(mode) {
+      appState.mode = mode;
+      renderAll();
+      persistState();
+    }
+
+    function setEraFilter(val) {
+      appState.eraFilter = val;
+      renderAll();
+      persistState();
+    }
+
+    function toggleEraTile(eraId) {
+      appState.eraFilter = appState.eraFilter === eraId ? `all` : eraId;
+      renderAll();
+      persistState();
+    }
+
+    function toggleWeakOnly(checked) {
+      appState.weakOnly = Boolean(checked);
+      renderAll();
+      persistState();
+    }
+
+    function clearWeakFilter() {
+      appState.weakOnly = false;
+      renderAll();
+      persistState();
+    }
+
+    function selectMcq(id) {
+      appState.currentMcqId = id;
+      renderWorkspace();
+      persistState();
+    }
+
+    function answerMcq(id, choiceIdx) {
+      appState.mcqAnswers[id] = choiceIdx;
+      renderAll();
+      persistState();
+    }
+
+    function retryMcq(id) {
+      delete appState.mcqAnswers[id];
+      renderAll();
+      persistState();
+    }
+
+    function stepMcq(delta) {
+      const list = getFilteredMcq();
+      const idx = list.findIndex(function(q) { return q.id === appState.currentMcqId; });
+      const next = idx + delta;
+      if (next >= 0 && next < list.length) {
+        appState.currentMcqId = list[next].id;
+        renderWorkspace();
+        persistState();
+      }
+    }
+
+    function toggleBlank(key) {
+      appState.clozeRevealed[key] = !appState.clozeRevealed[key];
+      renderWorkspace();
+      persistState();
+    }
+
+    function setAllBlanks(reveal) {
+      const list = getFilteredCloze();
+      list.forEach(function(c) {
+        for (let i = 0; i < c.answers.length; i += 1) {
+          appState.clozeRevealed[`${c.id}_${i}`] = reveal;
+        }
+      });
+      renderWorkspace();
+      persistState();
+    }
+
+    function setClozeMastery(id, status) {
+      if (appState.clozeMastery[id] === status) {
+        delete appState.clozeMastery[id];
+      } else {
+        appState.clozeMastery[id] = status;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function moveOrderItem(drillId, pos, delta) {
+      const arr = appState.drillOrder[drillId];
+      if (!arr) return;
+      const target = pos + delta;
+      if (target < 0 || target >= arr.length) return;
+      const tmp = arr[pos];
+      arr[pos] = arr[target];
+      arr[target] = tmp;
+      delete appState.drillChecked[drillId];
+      renderAll();
+      persistState();
+    }
+
+    function checkOrderDrill(drillId) {
+      const drill = DRILLS_DATA.find(function(d) { return d.id === drillId; });
+      if (!drill) return;
+      const arr = appState.drillOrder[drillId] || [];
+      let allOk = arr.length === drill.items.length;
+      for (let i = 0; i < drill.items.length; i += 1) {
+        if (arr[i] !== drill.items[i].id) {
+          allOk = false;
+          break;
+        }
+      }
+      appState.drillChecked[drillId] = allOk;
+      renderAll();
+      persistState();
+    }
+
+    function pickClassify(drillId, itemId, cat) {
+      if (!appState.drillClassify[drillId]) appState.drillClassify[drillId] = {};
+      appState.drillClassify[drillId][itemId] = cat;
+      delete appState.drillChecked[drillId];
+      renderAll();
+      persistState();
+    }
+
+    function checkClassifyDrill(drillId) {
+      const drill = DRILLS_DATA.find(function(d) { return d.id === drillId; });
+      if (!drill) return;
+      const map = appState.drillClassify[drillId] || {};
+      let allOk = true;
+      drill.items.forEach(function(it) {
+        if (map[it.id] !== it.answer) allOk = false;
+      });
+      appState.drillChecked[drillId] = allOk;
+      renderAll();
+      persistState();
+    }
+
+    function resetSingleDrill(drillId) {
+      const drill = DRILLS_DATA.find(function(d) { return d.id === drillId; });
+      if (!drill) return;
+      if (drill.type === `order`) {
+        appState.drillOrder[drillId] = getShuffledDefaultOrder(drill);
+      } else {
+        appState.drillClassify[drillId] = {};
+      }
+      delete appState.drillChecked[drillId];
+      renderAll();
+      persistState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押して確定`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `記録をリセット`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `記録をリセット`;
+      btn.classList.remove(`btn-danger-armed`);
+
+      appState.mcqAnswers = {};
+      appState.clozeRevealed = {};
+      appState.clozeMastery = {};
+      appState.drillOrder = {};
+      appState.drillClassify = {};
+      appState.drillChecked = {};
+      appState.weakOnly = false;
+      ensureDrillDefaults();
+      renderAll();
+      persistState();
+      showStatus(`すべての学習記録をリセットしました。`);
+    }
+
+    function exportProgress() {
+      const lines = [`種別,ID,時代,項目,状態`];
+      MCQ_DATA.forEach(function(q) {
+        const ans = appState.mcqAnswers[q.id];
+        const status = typeof ans !== `number` ? `未解答` : (ans === q.answer ? `正解` : `不正解`);
+        lines.push(`4択,${q.id},${getEraName(q.era)},${q.topic},${status}`);
+      });
+      CLOZE_DATA.forEach(function(c) {
+        const m = appState.clozeMastery[c.id];
+        const status = m === `ok` ? `覚えた` : (m === `retry` ? `もう一度` : `未チェック`);
+        lines.push(`穴埋め,${c.id},${getEraName(c.era)},${c.topic},${status}`);
+      });
+      DRILLS_DATA.forEach(function(d) {
+        const chk = appState.drillChecked[d.id];
+        const status = chk === true ? `クリア` : (chk === false ? `見直し` : `未実施`);
+        lines.push(`並び替え比較,${d.id},${getEraName(d.era)},${d.title},${status}`);
+      });
+      const csv = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `history_review_progress.csv`
+        });
+        showStatus(`学習記録をCSVとして書き出しました。`);
+      } else {
+        showStatus(`この環境ではCSV書き出し機能を利用できません。`);
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback cleanly to default empty state
+      }
+      ensureDrillDefaults();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
