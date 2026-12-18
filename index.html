@@ -8,6 +8,7 @@
         :root {
             --primary-color: #2b579a;
             --pdf-color: #d93025;
+            --workbook-color: #1e7e34;
             --bg-color: #f4f6f9;
             --card-bg: #ffffff;
             --text-color: #333333;
@@ -41,6 +42,12 @@
             margin: 2rem auto;
             padding: 0 1rem;
         }
+        h2 {
+            margin-top: 2rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 0.6rem;
+            font-size: 1.2rem;
+        }
         .unit-list {
             list-style: none;
             padding: 0;
@@ -67,6 +74,9 @@
         }
         .unit-card.pdf-card a {
             color: var(--pdf-color);
+        }
+        .unit-card.workbook-card a {
+            color: var(--workbook-color);
         }
         .unit-card p {
             margin: 0.5rem 0 0;
@@ -103,6 +113,14 @@
             </li>
         </ul>
 
+        <h2>復習・問題集</h2>
+        <ul class="unit-list">
+            <li class="unit-card workbook-card">
+                <a href="中学歴史_復習問題集_—_人類の出現から室町時代まで.html">📝 中学歴史 復習問題集 — 人類の出現から室町時代まで</a>
+                <p>通史の総復習・テスト対策に使える問題集です。</p>
+            </li>
+        </ul>
+
         <h2>単元一覧</h2>
         <ul class="unit-list">
             <li class="unit-card">
@@ -126,7 +144,7 @@
                 <p>奈良時代の政治・社会・文化・平安京遷都への流れ</p>
             </li>
             <li class="unit-card">
-                <a href="ancient_culture.html">古代文化の流れ　チェックテスト</a>
+                <a href="ancient_culture.html">古代文化の流れ チェックテスト</a>
                 <p>飛鳥文化→天平文化→国風文化の流れをつかむ</p>
             </li>
         </ul>
